@@ -174,7 +174,7 @@ export function ListingsCatalog({
   const gallery = selectedProperty?.images?.length
     ? selectedProperty.images
     : selectedProperty
-      ? [selectedProperty.coverImage]
+      ? selectedProperty.images
       : [];
 
   return (
@@ -210,7 +210,7 @@ export function ListingsCatalog({
                   >
                     <span className={styles.mediaWrap}>
                       {(() => {
-                        const cover = property.images?.[0] ?? property.coverImage;
+                        const cover = property.images?.[0];
                         const src = getImageSrc(cover);
                         if (!src) return null;
 
@@ -267,7 +267,7 @@ export function ListingsCatalog({
             >
               <div className={styles.modalMedia}>
                 {(() => {
-                  const activeMedia = gallery[photoIndex] ?? selectedProperty.coverImage;
+                  const activeMedia = gallery[photoIndex] ?? selectedProperty.images[0];
                   const src = getImageSrc(activeMedia);
                   if (!src) return null;
 

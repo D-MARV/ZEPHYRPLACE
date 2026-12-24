@@ -12,6 +12,8 @@ export type Property = {
   category: PropertyCategory;
   categoryLabel: string;
   priceLabel?: string;
+  bedrooms?: number;
+  bathrooms?: number;
   location: string;
   summary: string;
   description: string;
