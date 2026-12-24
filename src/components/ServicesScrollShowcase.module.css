@@ -1,0 +1,193 @@
+.section {
+  position: relative;
+  width: 100%;
+  min-height: 220svh;
+  background: #faf9f6;
+  color: #111113;
+}
+
+.stickyStage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  padding-block: clamp(56px, 7svh, 88px);
+}
+
+.frame {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 40px);
+}
+
+.header {
+  margin-bottom: clamp(24px, 4svh, 40px);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9a7228;
+}
+
+.header h2 {
+  margin: 0;
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #111113;
+}
+
+.desktopAccordion {
+  display: none;
+}
+
+.serviceCard {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(17, 17, 19, 0.14);
+  border-radius: 18px;
+  background: #f2efe9;
+  min-height: clamp(360px, 52svh, 520px);
+  box-shadow: 0 8px 24px rgba(17, 17, 19, 0.05);
+}
+
+.activeCard {
+  flex: 1 1 62%;
+}
+
+.inactiveCard {
+  flex: 0 0 clamp(68px, 6vw, 92px);
+}
+
+.rail {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 24px 12px;
+  border: 0;
+  background: transparent;
+  color: rgba(17, 17, 19, 0.62);
+  cursor: pointer;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+
+.rail:hover {
+  color: #111113;
+  background: rgba(198, 155, 75, 0.14);
+}
+
+.railTitle {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+}
+
+.photoFrame {
+  position: relative;
+  min-height: clamp(220px, 34svh, 320px);
+  background: #e5e1d8;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(20px, 3vw, 36px);
+}
+
+.copy h3 {
+  margin: 0;
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 400;
+  color: #111113;
+}
+
+.description {
+  margin: 12px 0 22px;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #5b5955;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #111113;
+  background: transparent;
+  color: #111113;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.action:hover {
+  background: #111113;
+  border-color: #111113;
+  color: #c69b4b;
+}
+
+.mobileShowcase {
+  display: block;
+}
+
+.mobileCard {
+  overflow: hidden;
+  border: 1px solid rgba(17, 17, 19, 0.14);
+  border-radius: 18px;
+  background: #f2efe9;
+  box-shadow: 0 8px 24px rgba(17, 17, 19, 0.05);
+}
+
+@media (min-width: 1024px) {
+  .desktopAccordion {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .details {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .photoFrame {
+    min-height: 100%;
+  }
+
+  .mobileShowcase {
+    display: none;
+  }
+}

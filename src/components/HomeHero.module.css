@@ -1,0 +1,264 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background-color: #111113;
+  color: #faf9f6;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pane {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #18181b;
+}
+
+.paneRight {
+  display: none;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  background-color: #18181b;
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 4600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.slideActive {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.photo {
+  object-fit: cover;
+  object-position: center;
+}
+
+.divider {
+  display: none;
+}
+
+.scrimHorizontal {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(17, 17, 19, 0.88) 0%,
+    rgba(17, 17, 19, 0.58) 48%,
+    rgba(17, 17, 19, 0.36) 100%
+  );
+}
+
+.scrimVertical {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 19, 0.55) 0%,
+    rgba(17, 17, 19, 0) 35%,
+    rgba(17, 17, 19, 0.72) 100%
+  );
+}
+
+.content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  padding: 96px 20px 44px;
+}
+
+.copyColumn {
+  flex: 1 1 480px;
+  max-width: 700px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  color: #c69b4b;
+  font-family: var(--sans, "Plus Jakarta Sans", Arial, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.eyebrowRule {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background-color: #c69b4b;
+}
+
+.title {
+  margin: 0;
+  color: #faf9f6;
+  font-family: "Michroma", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(2.1rem, 4.3vw, 4rem);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.titleLine {
+  display: block;
+}
+
+.titleAccent {
+  display: block;
+  color: #c69b4b;
+}
+
+.subtitle {
+  max-width: 520px;
+  margin: 24px 0 30px;
+  color: rgba(250, 249, 246, 0.88);
+  font-family: var(--sans, "Plus Jakarta Sans", Arial, sans-serif);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.primaryCta,
+.secondaryCta {
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-family: var(--sans, "Plus Jakarta Sans", Arial, sans-serif);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.primaryCta {
+  background-color: #c69b4b;
+  color: #111113;
+  font-weight: 700;
+}
+
+.secondaryCta {
+  border: 1px solid rgba(250, 249, 246, 0.45);
+  background-color: rgba(17, 17, 19, 0.55);
+  color: #faf9f6;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 350px);
+  margin-left: auto;
+}
+
+.stackCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 1px solid rgba(198, 155, 75, 0.34);
+  border-radius: 14px;
+  background-color: rgba(17, 17, 19, 0.88);
+  color: #faf9f6;
+  text-decoration: none;
+  backdrop-filter: blur(14px);
+}
+
+.stackEyebrow {
+  margin-bottom: 4px;
+  color: #c69b4b;
+  font-family: var(--sans, "Plus Jakarta Sans", Arial, sans-serif);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.stackTitle {
+  margin-bottom: 2px;
+  font-family: var(--sans, "Plus Jakarta Sans", Arial, sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.stackMeta {
+  font-family: var(--sans, "Plus Jakarta Sans", Arial, sans-serif);
+  font-size: 12px;
+  opacity: 0.74;
+}
+
+.stackArrow {
+  color: #c69b4b;
+  font-size: 16px;
+}
+
+@media (min-width: 900px) {
+  .backdrop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .paneRight {
+    display: block;
+  }
+
+  .divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: 2;
+    display: block;
+    width: 1px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background-color: rgba(198, 155, 75, 0.32);
+  }
+
+  .content {
+    padding: 96px 40px 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transform: none;
+    transition-duration: 0.01ms;
+  }
+}
