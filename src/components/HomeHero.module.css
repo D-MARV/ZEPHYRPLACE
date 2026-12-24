@@ -34,11 +34,11 @@
   position: absolute;
   inset: 0;
   opacity: 0;
-  transform: scale(1.04);
+  transform: scale(1.06);
   background-color: #18181b;
   transition:
-    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 4600ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 4200ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -65,7 +65,7 @@
   background: linear-gradient(
     90deg,
     rgba(17, 17, 19, 0.88) 0%,
-    rgba(17, 17, 19, 0.58) 48%,
+    rgba(17, 17, 19, 0.56) 48%,
     rgba(17, 17, 19, 0.36) 100%
   );
 }

@@ -7,26 +7,34 @@ import styles from "./HomeHero.module.css";
 
 const FALLBACK_HERO_PHOTO = "/images/IMG-20261124-WA0246.jpg";
 
-// Replace these entries with verified filenames from public/images/ as you add them.
+// Replace these entries with distinct, verified image files from public/images/
 const leftSlides = [
   {
     src: "/images/IMG-20261124-WA0246.jpg",
     alt: "Exterior of a ZephyrPlace property in Bodija, Ibadan",
   },
   {
-    src: "/images/IMG-20261124-WA0246.jpg",
+    src: "/images/hero-left-2.jpg",
     alt: "ZephyrPlace residence facade and entrance",
+  },
+  {
+    src: "/images/hero-left-3.jpg",
+    alt: "Architectural courtyard view at ZephyrPlace",
   },
 ];
 
 const rightSlides = [
   {
-    src: "/images/IMG-20261124-WA0246.jpg",
-    alt: "Featured shortlet and residence view at ZephyrPlace",
+    src: "/images/hero-right-1.jpg",
+    alt: "Furnished shortlet suite interior at ZephyrPlace",
   },
   {
-    src: "/images/IMG-20261124-WA0246.jpg",
-    alt: "Architectural courtyard and lounge view at ZephyrPlace",
+    src: "/images/hero-right-2.jpg",
+    alt: "Pool and BBQ lounge deck at ZephyrPlace",
+  },
+  {
+    src: "/images/hero-right-3.jpg",
+    alt: "Living and dining space at ZephyrPlace",
   },
 ];
 
@@ -51,11 +59,11 @@ const heroStack = [
   },
 ];
 
-const LOOP_INTERVAL_MS = 4500;
+const LOOP_INTERVAL_MS = 3600;
 
 export function HomeHero() {
-  const [slideIndex, setSlideIndex] = useState(0);
-  const [brokenSources, setBrokenSources] = useState<Record<string, boolean>>({});
+  const [step, setStep] = useState(0);
+  const [brokenKeys, setBrokenKeys] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -63,16 +71,21 @@ export function HomeHero() {
     ).matches;
     if (prefersReducedMotion) return;
 
-    const slideCount = Math.max(leftSlides.length, rightSlides.length, 1);
     const timer = window.setInterval(() => {
-      setSlideIndex((current) => (current + 1) % slideCount);
+      setStep((current) => current + 1);
     }, LOOP_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
   }, []);
 
-  const resolveSrc = (src: string, key: string) =>
-    brokenSources[key] ? FALLBACK_HERO_PHOTO : src;
+  const leftActive = leftSlides.length > 0 ? step % leftSlides.length : 0;
+  // Offset the right pane by 1 on desktop so the two halves alternate visually
+  const rightActive =
+    rightSlides.length > 0 ? (step + 1) % rightSlides.length : 0;
+
+  const markBroken = (key: string) => {
+    setBrokenKeys((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
+  };
 
   return (
     <section
@@ -80,26 +93,25 @@ export function HomeHero() {
       className={`${styles.hero} home-hero`}
     >
       <div aria-hidden="true" className={styles.backdrop}>
-        <div className={styles.pane}>
+        <div className={`${styles.pane} ${styles.paneLeft}`}>
           {leftSlides.map((slide, index) => {
             const key = `left-${index}-${slide.src}`;
+            const isActive = index === leftActive;
+            const src = brokenKeys[key] ? FALLBACK_HERO_PHOTO : slide.src;
+
             return (
               <div
                 key={key}
-                className={`${styles.slide} ${
-                  index === slideIndex % leftSlides.length ? styles.slideActive : ""
-                }`}
+                className={`${styles.slide} ${isActive ? styles.slideActive : ""}`}
               >
                 <Image
                   alt={slide.alt}
                   className={styles.photo}
                   fill
-                  onError={() =>
-                    setBrokenSources((prev) => ({ ...prev, [key]: true }))
-                  }
+                  onError={() => markBroken(key)}
                   priority={index === 0}
                   sizes="(max-width: 899px) 100vw, 50vw"
-                  src={resolveSrc(slide.src, key)}
+                  src={src}
                 />
               </div>
             );
@@ -109,23 +121,22 @@ export function HomeHero() {
         <div className={`${styles.pane} ${styles.paneRight}`}>
           {rightSlides.map((slide, index) => {
             const key = `right-${index}-${slide.src}`;
+            const isActive = index === rightActive;
+            const src = brokenKeys[key] ? FALLBACK_HERO_PHOTO : slide.src;
+
             return (
               <div
                 key={key}
-                className={`${styles.slide} ${
-                  index === slideIndex % rightSlides.length ? styles.slideActive : ""
-                }`}
+                className={`${styles.slide} ${isActive ? styles.slideActive : ""}`}
               >
                 <Image
                   alt={slide.alt}
                   className={styles.photo}
                   fill
-                  onError={() =>
-                    setBrokenSources((prev) => ({ ...prev, [key]: true }))
-                  }
+                  onError={() => markBroken(key)}
                   priority={index === 0}
                   sizes="50vw"
-                  src={resolveSrc(slide.src, key)}
+                  src={src}
                 />
               </div>
             );
