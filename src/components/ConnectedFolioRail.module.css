@@ -1,0 +1,172 @@
+.folio {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: #faf9f6;
+}
+
+.stem {
+  width: 1px;
+  height: 24px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #c69b4b, rgba(198, 155, 75, 0.35));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border: 1px solid rgba(198, 155, 75, 0.35);
+  border-bottom-color: rgba(198, 155, 75, 0.2);
+  border-radius: 16px 16px 0 0;
+  background: #111113;
+}
+
+.index,
+.hint {
+  font-family: var(--sans, "Plus Jakarta Sans", Arial, sans-serif);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.index {
+  color: #c69b4b;
+  font-weight: 600;
+}
+
+.hint {
+  color: rgba(250, 249, 246, 0.65);
+}
+
+.track {
+  display: flex;
+  gap: 12px;
+  padding: 14px 20px 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 20px;
+  scrollbar-width: none;
+  border-inline: 1px solid rgba(198, 155, 75, 0.22);
+  background: #111113;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: 0 0 86vw;
+  max-width: 360px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #faf9f6;
+  background: #18181b;
+  border: 1px solid rgba(198, 155, 75, 0.28);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 220ms ease;
+}
+
+.card:active {
+  border-color: #c69b4b;
+}
+
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+.photo {
+  object-fit: cover;
+  object-position: center;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid rgba(198, 155, 75, 0.22);
+}
+
+.eyebrow {
+  font-family: var(--sans, "Plus Jakarta Sans", Arial, sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c69b4b;
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.title {
+  font-family: "Michroma", "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #faf9f6;
+}
+
+.arrow {
+  font-size: 13px;
+  color: #c69b4b;
+  flex-shrink: 0;
+}
+
+.meta {
+  font-family: var(--sans, "Plus Jakarta Sans", Arial, sans-serif);
+  font-size: 12px;
+  color: rgba(250, 249, 246, 0.78);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 20px 18px;
+  border: 1px solid rgba(198, 155, 75, 0.35);
+  border-top-color: rgba(198, 155, 75, 0.18);
+  border-radius: 0 0 16px 16px;
+  background: #111113;
+}
+
+.caption {
+  font-family: var(--sans, "Plus Jakarta Sans", Arial, sans-serif);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(250, 249, 246, 0.78);
+}
+
+.progressTrack {
+  width: 100%;
+  height: 1.5px;
+  border-radius: 999px;
+  background: rgba(250, 249, 246, 0.18);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: #c69b4b;
+  transition: width 260ms ease;
+}
+
+@media (min-width: 1024px) {
+  .folio {
+    display: none;
+  }
+}

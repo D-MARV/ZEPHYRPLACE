@@ -59,8 +59,30 @@ export function Navbar() {
   useEffect(() => {
     if (!menuOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const html = document.documentElement;
+    const body = document.body;
+    const scrollY = window.scrollY;
+
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    const prevBodyPosition = body.style.position;
+    const prevBodyTop = body.style.top;
+    const prevBodyWidth = body.style.width;
+    const prevBodyTouchAction = body.style.touchAction;
+
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
+    body.style.touchAction = "none";
+
+    const preventScroll = (event: TouchEvent | WheelEvent) => {
+      event.preventDefault();
+    };
+
+    window.addEventListener("wheel", preventScroll, { passive: false });
+    window.addEventListener("touchmove", preventScroll, { passive: false });
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -90,7 +112,16 @@ export function Navbar() {
 
     document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      body.style.position = prevBodyPosition;
+      body.style.top = prevBodyTop;
+      body.style.width = prevBodyWidth;
+      body.style.touchAction = prevBodyTouchAction;
+
+      window.removeEventListener("wheel", preventScroll);
+      window.removeEventListener("touchmove", preventScroll);
+      window.scrollTo(0, scrollY);
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [menuOpen]);
@@ -140,6 +171,7 @@ export function Navbar() {
               <Image
                 alt=""
                 aria-hidden="true"
+                style={{ transform: "scale(1.8)" }}
                 height={40}
                 src="/gemini-svg.svg"
                 width={40}
@@ -202,42 +234,45 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             aria-label="Mobile navigation"
             aria-modal="true"
-            className="mobile-drawer fixed inset-0 z-50 flex flex-col bg-[#111113]/98 text-[#FAF9F6] backdrop-blur-xl"
+            className="mobile-drawer fixed inset-0 z-50 flex h-[100dvh] w-screen flex-col overflow-hidden overscroll-none bg-[#111113]/98 text-[#FAF9F6] backdrop-blur-xl"
             exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -10 }}
             id="mobile-navigation"
             initial={{ opacity: 0, y: prefersReducedMotion ? 0 : -14 }}
             ref={drawerRef}
             role="dialog"
+            style={{ touchAction: "none" }}
             transition={{
               duration: prefersReducedMotion ? 0 : 0.35,
               ease: drawerEase,
             }}
           >
-            <div className="mobile-drawer-header flex items-center justify-between border-t border-b border-[#C69B4B]/35 bg-[#111113] px-5 py-4">
+            <div className="mobile-drawer-header flex shrink-0 items-center justify-between gap-3 border-t border-b border-[#C69B4B]/35 bg-[#111113] px-5 py-4">
               <Link
                 aria-label="ZephyrPlace home"
-                className="mobile-drawer-brand flex items-center gap-3 text-[#FAF9F6]"
+                className="navbar-brand flex min-w-0 items-center gap-3 text-[#FAF9F6]"
                 href="/"
                 onClick={closeDrawer}
               >
-                <Image
-                  alt=""
-                  aria-hidden="true"
-                  className="mobile-drawer-logo rounded-sm border border-[#C69B4B]/40"
-                  height={44}
-                  src="/gemini-svg.svg"
-                  width={44}
-                />
-                <span className="font-semibold tracking-[0.14em] text-[#FAF9F6]">
+                <span className="navbar-logo-badge shrink-0 border border-[#C69B4B]/40 bg-[#111113]">
+                  <Image
+                    alt=""
+                    aria-hidden="true"
+                    style={{ transform: "scale(1.8)" }}
+                    height={40}
+                    src="/gemini-svg.svg"
+                    width={40}
+                  />
+                </span>
+                <span
+                  className="navbar-wordmark whitespace-nowrap text-[#FAF9F6]"
+                  style={{ textShadow: "0 0 0.5px currentColor" }}
+                >
                   ZEPHYR PLACE
                 </span>
-                <small className="text-[10px] uppercase tracking-[0.2em] text-[#C69B4B]">
-                  IBADAN
-                </small>
               </Link>
               <button
                 aria-label="Close menu"
-                className="mobile-drawer-close flex h-10 w-10 items-center justify-center border border-[#C69B4B]/40 bg-[#18181b] text-[#FAF9F6] transition-colors hover:border-[#C69B4B] hover:text-[#C69B4B]"
+                className="mobile-drawer-close flex h-10 w-10 shrink-0 items-center justify-center border border-[#C69B4B]/40 bg-[#18181b] text-[#FAF9F6] transition-colors hover:border-[#C69B4B] hover:text-[#C69B4B]"
                 onClick={() => {
                   closeDrawer();
                   window.requestAnimationFrame(() => menuToggleRef.current?.focus());
@@ -252,7 +287,7 @@ export function Navbar() {
             <motion.nav
               animate="visible"
               aria-label="Mobile menu"
-              className="mobile-drawer-content flex flex-1 flex-col justify-between px-6 py-8"
+              className="mobile-drawer-content flex flex-col gap-6 overflow-hidden px-6 pt-5 pb-6"
               initial="hidden"
               variants={listVariants}
             >
@@ -263,7 +298,7 @@ export function Navbar() {
                     <motion.div key={item.href} variants={itemVariants}>
                       <Link
                         aria-current={active ? "page" : undefined}
-                        className={`mobile-drawer-link flex items-center justify-between py-5 text-xl tracking-wide transition-colors ${
+                        className={`mobile-drawer-link flex items-center justify-between py-4 text-xl tracking-wide transition-colors ${
                           active
                             ? "is-active text-[#C69B4B]"
                             : "text-[#FAF9F6]/90 hover:text-[#C69B4B]"
@@ -287,7 +322,7 @@ export function Navbar() {
                 })}
               </div>
 
-              <motion.div className="mobile-drawer-cta-wrap pt-6" variants={itemVariants}>
+              <motion.div className="mobile-drawer-cta-wrap" variants={itemVariants}>
                 <a
                   className="mobile-drawer-cta flex w-full items-center justify-between border border-[#C69B4B] bg-[#C69B4B] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#111113] transition-colors hover:bg-[#d4ab5e]"
                   href={site.whatsappUrl}

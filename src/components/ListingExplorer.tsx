@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useEffect } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { listings, type ListingCategory } from "@/data/listings";
 import { ListingCard } from "./ListingCard";
@@ -17,12 +17,57 @@ const filters: Array<{ value: "all" | ListingCategory; label: string }> = [
 
 const savedListingsKey = "zephyrplace:saved-listings";
 
-export function ListingExplorer() {
+const focusAliases: Record<string, string> = {
+  "shortlet-suite-01": "shortlet-suite-01",
+  "suite-01": "shortlet-suite-01",
+  "suite-1": "shortlet-suite-01",
+  "shortlet-suite-02": "shortlet-suite-02",
+  "suite-02": "shortlet-suite-02",
+  "suite-2": "shortlet-suite-02",
+  "shortlet-suite-03": "shortlet-suite-03",
+  "suite-03": "shortlet-suite-03",
+  "suite-3": "shortlet-suite-03",
+  "family-residence": "family-residence",
+  "family-living": "family-residence",
+  annual: "family-residence",
+  "pool-gym-bbq-lounge": "pool-gym-bbq-lounge",
+  "pool-lounge": "pool-gym-bbq-lounge",
+  lounge: "pool-gym-bbq-lounge",
+  "bodija-warehouse-building": "bodija-warehouse-building",
+  commercial: "bodija-warehouse-building",
+  warehouse: "bodija-warehouse-building",
+};
+
+function matchesFocus(listing: (typeof listings)[number], focus: string): boolean {
+  const normalized = focus.trim().toLowerCase();
+  if (!normalized) return false;
+
+  const canonical = focusAliases[normalized] ?? normalized;
+  const id = listing.id.toLowerCase();
+  const slug =
+    "slug" in listing && typeof listing.slug === "string"
+      ? listing.slug.toLowerCase()
+      : "";
+
+  return (
+    id === canonical ||
+    slug === canonical ||
+    id === normalized ||
+    slug === normalized
+  );
+}
+
+function ListingExplorerContent() {
+  const searchParams = useSearchParams();
+  const focusParam = searchParams.get("focus");
+
   const [category, setCategory] = useState<"all" | ListingCategory>("all");
   const [query, setQuery] = useState("");
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [storageNotice, setStorageNotice] = useState("");
+  const [focusedId, setFocusedId] = useState<string | null>(null);
+  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   useEffect(() => {
     try {
@@ -46,6 +91,30 @@ export function ListingExplorer() {
     }
   }, []);
 
+  useEffect(() => {
+    const applyFocus = (rawFocus: string | null) => {
+      if (!rawFocus) return;
+
+      const target = listings.find((listing) => matchesFocus(listing, rawFocus));
+      if (!target) return;
+
+      setCategory("all");
+      setShowSavedOnly(false);
+      setQuery("");
+      setFocusedId(target.id);
+    };
+
+    applyFocus(focusParam);
+
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      applyFocus(params.get("focus"));
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [focusParam]);
+
   const filtered = useMemo(() => {
     const search = query.trim().toLowerCase();
     return listings.filter((listing) => {
@@ -68,6 +137,18 @@ export function ListingExplorer() {
     });
   }, [category, query, savedIds, showSavedOnly]);
 
+  useEffect(() => {
+    if (!focusedId) return;
+    const el = cardRefs.current[focusedId];
+    if (!el) return;
+
+    const timer = window.setTimeout(() => {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 80);
+
+    return () => window.clearTimeout(timer);
+  }, [focusedId, filtered]);
+
   const toggleSaved = (id: string) => {
     const nextSavedIds = savedIds.includes(id)
       ? savedIds.filter((savedId) => savedId !== id)
@@ -87,6 +168,7 @@ export function ListingExplorer() {
     setCategory("all");
     setQuery("");
     setShowSavedOnly(false);
+    setFocusedId(null);
   };
 
   return (
@@ -100,7 +182,10 @@ export function ListingExplorer() {
                 category === filter.value ? styles.filterActive : ""
               }`}
               key={filter.value}
-              onClick={() => setCategory(filter.value)}
+              onClick={() => {
+                setCategory(filter.value);
+                setFocusedId(null);
+              }}
               type="button"
             >
               {filter.label}
@@ -109,7 +194,10 @@ export function ListingExplorer() {
           <button
             aria-pressed={showSavedOnly}
             className={`${styles.filter} ${showSavedOnly ? styles.filterActive : ""}`}
-            onClick={() => setShowSavedOnly((current) => !current)}
+            onClick={() => {
+              setShowSavedOnly((current) => !current);
+              setFocusedId(null);
+            }}
             type="button"
           >
             Saved
@@ -120,7 +208,10 @@ export function ListingExplorer() {
           <Search className={styles.searchIcon} size={17} aria-hidden="true" />
           <input
             className={styles.searchInput}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setFocusedId(null);
+            }}
             placeholder="Search spaces"
             type="search"
             value={query}
@@ -151,14 +242,34 @@ export function ListingExplorer() {
 
       {filtered.length ? (
         <div className={styles.masonry}>
-          {filtered.map((listing) => (
-            <ListingCard
-              isSaved={savedIds.includes(listing.id)}
-              key={listing.id}
-              listing={listing}
-              onToggleSaved={toggleSaved}
-            />
-          ))}
+          {filtered.map((listing) => {
+            const isFocused = focusedId === listing.id;
+            return (
+              <div
+                data-focused={isFocused ? "true" : undefined}
+                id={`listing-${listing.id}`}
+                key={listing.id}
+                ref={(el) => {
+                  cardRefs.current[listing.id] = el;
+                }}
+                style={
+                  isFocused
+                    ? {
+                        outline: "1.5px solid #C69B4B",
+                        borderRadius: "18px",
+                        outlineOffset: "4px",
+                      }
+                    : undefined
+                }
+              >
+                <ListingCard
+                  isSaved={savedIds.includes(listing.id)}
+                  listing={listing}
+                  onToggleSaved={toggleSaved}
+                />
+              </div>
+            );
+          })}
         </div>
       ) : (
         <div className={styles.emptyState}>
@@ -185,5 +296,13 @@ export function ListingExplorer() {
         </div>
       )}
     </section>
+  );
+}
+
+export function ListingExplorer() {
+  return (
+    <Suspense fallback={null}>
+      <ListingExplorerContent />
+    </Suspense>
   );
 }

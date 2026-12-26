@@ -7,6 +7,7 @@ import { Building2 } from "lucide-react";
 import type { Property } from "@/data/properties";
 import { getHomepagePhoto, getHomepageProperty } from "./homepagePropertyPhotos";
 import styles from "./SuitesShowcase.module.css";
+import { ConnectedFolioRail, type FolioItem } from "./ConnectedFolioRail";
 
 type SuiteCardData = {
   property: Property;
@@ -29,7 +30,7 @@ function SuiteCard({ property, description, label, imageIndex = 0 }: SuiteCardDa
       <Link
         aria-label={`View ${property.title}`}
         className={styles.cardLink}
-        href={`/listings/${property.slug}`}
+        href={`/listings?focus=${encodeURIComponent(property.slug)}`}
       >
         <span className={styles.photo}>
           <Image
@@ -87,6 +88,20 @@ export function SuitesShowcase() {
     },
   ];
 
+  const folioItems: FolioItem[] = [...leftCards, ...rightCards].map((card) => {
+    const photo = getHomepagePhoto(card.property, card.imageIndex ?? 0);
+    return {
+      id: `${card.property.slug}-${card.label}`,
+      code: card.label.toUpperCase(),
+      eyebrow: card.label,
+      title: card.property.title,
+      meta: card.description,
+      src: photo.src,
+      alt: photo.alt,
+      href: `/listings?focus=${encodeURIComponent(card.property.slug)}`,
+    };
+  });
+
   return (
     <section aria-labelledby="suites-showcase-heading" className={styles.section}>
       <div className={styles.frame}>
@@ -111,6 +126,8 @@ export function SuitesShowcase() {
                 </Link>
               </div>
             </motion.div>
+
+            <ConnectedFolioRail items={folioItems} />
           </div>
 
           <div className={styles.cardRail}>

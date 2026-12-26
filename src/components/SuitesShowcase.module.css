@@ -21,7 +21,7 @@
 
 .centerColumn {
   order: 0;
-  padding: 8px 4px 36px;
+  padding: 8px 4px 12px;
 }
 
 .centerContent {
@@ -109,21 +109,8 @@
   outline-offset: 4px;
 }
 
+/* Mobile uses ConnectedFolioRail; hide the legacy horizontal strip */
 .cardRail {
-  order: 1;
-  display: flex;
-  width: calc(100% + 24px);
-  gap: 16px;
-  overflow-x: auto;
-  margin-inline: -12px;
-  padding: 0 12px 8px;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.cardRail::-webkit-scrollbar {
   display: none;
 }
 
@@ -133,9 +120,7 @@
 
 .card {
   min-width: 0;
-  flex: 0 0 78%;
   padding: 7px;
-  scroll-snap-align: center;
   border: 1px solid rgba(17, 17, 19, 0.08);
   border-radius: 18px;
   background: #faf9f6;
@@ -211,22 +196,6 @@
 @media (min-width: 640px) {
   .centerColumn {
     padding: 0 16px 40px;
-  }
-
-  .cardRail {
-    display: grid;
-    width: auto;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    overflow: visible;
-    margin: 0;
-    padding: 0;
-  }
-
-  .card {
-    width: 100%;
-    min-width: 0;
-    padding: 8px;
   }
 }
 
